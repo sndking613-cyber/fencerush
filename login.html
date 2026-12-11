@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fence Rush · 로그인</title>
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+       background:#2a1a0e;color:#f3e6c8;font-family:Georgia,"Noto Serif KR",serif;text-align:center}
+  .box{padding:28px 22px;max-width:360px}
+  h1{font-size:26px;letter-spacing:2px;margin:0 0 8px}
+  p{font-size:16px;line-height:1.5;margin:10px 0 22px;word-break:keep-all}
+  a.btn{display:inline-block;padding:16px 30px;border-radius:10px;background:#7a3b1d;color:#fff4dc;
+        text-decoration:none;font-size:18px;border:2px solid #c99a5b}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>FENCE RUSH</h1>
+  <p id="msg">게임으로 돌아가는 중이에요…</p>
+  <a class="btn" id="go" href="#" style="display:none">게임으로 돌아가기</a>
+</div>
+<script>
+(function () {
+  // 구글이 돌려준 값(#id_token=…&state=…)을 게임 앱으로 넘겨요
+  var h = new URLSearchParams(location.hash.replace(/^#/, ''));
+  var q = new URLSearchParams(location.search);
+  var tok = h.get('id_token'), st = h.get('state') || q.get('state'), err = h.get('error') || q.get('error');
+  var qs = err ? 'e=' + encodeURIComponent(err)
+               : 't=' + encodeURIComponent(tok || '') + '&s=' + encodeURIComponent(st || '');
+  // 주소창에 토큰이 남지 않게 지워요
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  if (!tok && !err) { document.getElementById('msg').textContent = '이 창을 닫고 게임에서 다시 시도해 주세요.'; return; }
+  var url = 'intent://auth?' + qs + '#Intent;scheme=fencerush;package=kr.sollove.fencerush;end';
+  var go = document.getElementById('go');
+  go.href = url;
+  go.style.display = 'inline-block';
+  document.getElementById('msg').textContent = err ? '로그인을 취소했어요.' : '로그인됐어요. 아래 버튼을 눌러 주세요.';
+  try { location.href = url; } catch (e) {}
+})();
+</script>
+</body>
+</html>

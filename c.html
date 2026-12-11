@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fence Rush · 결투 초대</title>
+<meta property="og:title" content="펜스 러시 · 결투 초대">
+<meta property="og:description" content="같은 판에서 누가 더 넓은 땅을 차지할까요?">
+<style>
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+       background:#2a1a0e;color:#f3e6c8;font-family:Georgia,"Noto Serif KR",serif;text-align:center}
+  .box{padding:28px 22px;max-width:380px}
+  h1{font-size:28px;letter-spacing:3px;margin:0 0 6px}
+  .k{font-size:14px;color:#c99a5b;letter-spacing:1px}
+  .code{display:inline-block;margin:14px 0 6px;padding:10px 16px;border:2px dashed #c99a5b;border-radius:8px;font:700 20px/1.2 monospace;letter-spacing:1px;color:#ffe9b0;word-break:break-all}
+  p{font-size:16px;line-height:1.55;margin:10px 0 20px;word-break:keep-all}
+  a.btn{display:block;margin:10px auto;padding:15px 22px;border-radius:10px;background:#7a3b1d;color:#fff4dc;text-decoration:none;font-size:18px;border:2px solid #c99a5b}
+  a.alt{background:#3b5a2a}
+  .small{font-size:13px;color:#cdb98f}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="k" id="k">FENCE RUSH</div>
+  <h1 id="t">결투 초대</h1>
+  <div class="code" id="code"></div>
+  <p id="msg"></p>
+  <a class="btn" id="open" href="#">게임에서 열기</a>
+  <a class="btn alt" id="store" href="https://play.google.com/store/apps/details?id=kr.sollove.fencerush">Google Play에서 받기</a>
+  <p class="small" id="hint"></p>
+</div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var c = (q.get('c') || '').toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 40);
+  var r = (q.get('r') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4);
+  var ko = /^ko/i.test(navigator.language || 'ko');
+  var T = ko ? {
+    ct: '도전장이 왔어요', cm: '친구가 같은 판에서 낸 기록을 넘어 보세요!', rt: '결투 방 초대', rm: '친구가 방을 열고 기다리고 있어요.',
+    open: '게임에서 열기', store: 'Google Play에서 받기', hint: '게임이 없으면 먼저 설치한 뒤, 이 링크를 다시 눌러 주세요. 코드를 직접 넣어도 돼요.', bad: '링크가 잘못되었어요.'
+  } : {
+    ct: 'You got a challenge', cm: 'Beat your friend\'s score on the same board!', rt: 'Duel room invite', rm: 'Your friend opened a room and is waiting.',
+    open: 'Open in game', store: 'Get it on Google Play', hint: 'If you don\'t have the game, install it first, then tap this link again. You can also type the code in the game.', bad: 'This link looks broken.'
+  };
+  document.documentElement.lang = ko ? 'ko' : 'en';
+  var kind = c ? 'challenge' : r ? 'room' : '', code = c || r;
+  var store = 'https://play.google.com/store/apps/details?id=kr.sollove.fencerush';
+  document.getElementById('store').textContent = T.store;
+  document.getElementById('open').textContent = T.open;
+  document.getElementById('hint').textContent = T.hint;
+  if (!kind) { document.getElementById('t').textContent = T.bad; document.getElementById('open').style.display = 'none'; return; }
+  document.getElementById('t').textContent = kind === 'room' ? T.rt : T.ct;
+  document.getElementById('msg').textContent = kind === 'room' ? T.rm : T.cm;
+  document.getElementById('code').textContent = code;
+  var param = (kind === 'room' ? 'r=' : 'c=') + encodeURIComponent(code);
+  var android = /Android/i.test(navigator.userAgent);
+  var link = android
+    ? 'intent://' + kind + '?' + param + '#Intent;scheme=fencerush;package=kr.sollove.fencerush;S.browser_fallback_url=' + encodeURIComponent(store) + ';end'
+    : 'fencerush://' + kind + '?' + param;
+  var a = document.getElementById('open'); a.href = link;
+  if (android) setTimeout(function () { location.href = link; }, 400);
+})();
+</script>
+</body>
+</html>
