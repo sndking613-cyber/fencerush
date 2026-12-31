@@ -24,8 +24,8 @@
   <li><b>랭킹전 순위표(로그인한 경우)</b>: 로그인하고 랭킹전을 하면 게임 속 이름, 점수(LP), 게임에서 고른 얼굴 그림이 순위표에 올라가 로그인한 다른 참가자에게 공개돼요. 순위표를 관리하려고 계정 고유 번호(UID)와 올린 시각도 함께 저장해요. 구글 계정의 이름, 이메일, 직접 올린 사진은 순위표에 올리지 않아요. 로그인하지 않으면 아무것도 올라가지 않아요.</li>
   <li><b>오늘의 결투 통계(로그인한 경우)</b>: 그날 결과의 점수 차만 이름 없이 집계해 참가자 수와 상위 몇 %인지 보여 줘요.</li>
   <li><b>사용 통계(Firebase Analytics)</b>: 튜토리얼을 마쳤는지, 첫 승리를 했는지, 며칠째 접속했는지, 어느 단계에서 그만두는지 같은 게임 이용 기록과 기기 정보(기종, OS 버전, 국가 등)를 모아요. 게임을 더 쉽고 재미있게 고치는 데만 써요.</li>
-  <li><b>광고(Google AdMob)</b>: 광고를 보여 주기 위해 광고 ID 등 기기 정보가 Google에 전달될 수 있어요.</li>
-  <li><b>결제(Google Play)</b>: 광고 제거 구매는 Google Play가 처리하며, 개발자는 카드 정보를 받지 않아요.</li>
+  <li><b>광고(Google AdMob)</b>: 광고를 보여 주고 효과를 재고 부정 이용을 막기 위해 광고 ID 등 기기 정보, IP 주소(대략적인 위치를 짐작하는 데 쓰일 수 있어요), 광고를 누르거나 본 기록, 오류·성능 정보가 Google에 전달돼요.</li>
+  <li><b>결제(Google Play)</b>: 광고 제거 구매는 Google Play가 처리하며, 개발자는 카드 정보를 받지 않아요. 무엇을 샀는지(상품 이름, 가격)는 사용 통계에 기록될 수 있어요.</li>
 </ul>
 
 <h2>2. 쓰는 곳</h2>
@@ -60,8 +60,8 @@
   <li><b>Ranked leaderboard (signed-in players)</b>: if you sign in and play ranked duels, your in-game name, score (LP) and the in-game portrait you chose appear on the leaderboard and are visible to other signed-in players. Your account ID (UID) and the upload time are stored with them to run the leaderboard. Your Google account name, email and uploaded photo are never posted there. If you don't sign in, nothing is posted.</li>
   <li><b>Daily Duel stats (signed-in players)</b>: only the score margin of that day's result is counted anonymously to show the number of players and your top percentage.</li>
   <li><b>Usage analytics (Firebase Analytics)</b>: gameplay events such as finishing the tutorial, first win, days played and where players stop, plus device info (model, OS version, country). Used only to improve the game.</li>
-  <li><b>Ads (Google AdMob)</b>: device information such as the advertising ID may be shared with Google to show ads.</li>
-  <li><b>Purchases (Google Play)</b>: the Remove Ads purchase is handled by Google Play; we never receive card details.</li>
+  <li><b>Ads (Google AdMob)</b>: device information such as the advertising ID, IP address (which may be used to estimate your general location), ad and app interactions, and crash and performance data are shared with Google to show and measure ads and prevent fraud.</li>
+  <li><b>Purchases (Google Play)</b>: the Remove Ads purchase is handled by Google Play; we never receive card details. What was bought (product name and price) may be recorded in usage analytics.</li>
 </ul>
 
 <h2>2. How we use it</h2>
